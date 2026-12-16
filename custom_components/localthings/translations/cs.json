@@ -223,6 +223,12 @@
       "uv_sterilization": {
         "name": "UV sterilizace"
       },
+      "fridge_door_alarm": {
+        "name": "Alarm dveří chladničky"
+      },
+      "freezer_door_alarm": {
+        "name": "Alarm dveří mrazničky"
+      },
       "energy_saving_active": {
         "name": "Úspora energie aktivní"
       }

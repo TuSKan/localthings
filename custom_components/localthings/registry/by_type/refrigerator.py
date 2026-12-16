@@ -1,8 +1,12 @@
 """Refrigerator device registry."""
 
+from dataclasses import replace
+
 from ..capabilities import common, dishwasher, fridge, ignored, water_purifier
 from ..capability import Capability
-from ._base import DeviceRegistry, _build
+from ._base import DeviceRegistry, _build, replacing
+
+_ALARMS = replace(common.ALARMS, entities=(*common.ALARMS.entities, *fridge.DOOR_ALARMS))
 
 # The Family Hub screen's own resources (issue #823's 25K_REF_LCD_FHUB10.0),
 # none of them refrigeration state.
@@ -54,14 +58,15 @@ REGISTRY = DeviceRegistry(
     name="refrigerator",
     capabilities=_build(
         [
-            *ignored.IGNORED,
+            *ignored.without("/drlc/vs/0"),
+            Capability(href="/drlc/vs/0", entities=(fridge.ENERGY_SAVING_ACTIVE,)),
             *_FAMILY_HUB_SCREEN,
             *_AC_TEMPLATE,
             *_OVEN_TEMPLATE,
             # A kimchi fridge's list of racks it can scan barcodes into
             # (issue #1008), static and with no scan state.
             Capability(href="/barcode/kimchi/vs/0"),
-            *common.UNIVERSAL,
+            *replacing(common.UNIVERSAL, [_ALARMS]),
             *common.POWER,
             fridge.STATUS_LOCK,
             fridge.DOOR_ALERT,

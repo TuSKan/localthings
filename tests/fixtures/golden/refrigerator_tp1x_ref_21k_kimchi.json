@@ -6,6 +6,7 @@
     "auto_door_voice_control",
     "door_onedoorkimchi_open",
     "energy_kwh",
+    "energy_saving_active",
     "energy_saved_kwh",
     "firmware_update",
     "fridge_sound",

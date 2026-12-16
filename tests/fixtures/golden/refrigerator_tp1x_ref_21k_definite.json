@@ -12,6 +12,7 @@
     "door_cooler_open",
     "door_freezer_open",
     "energy_kwh",
+    "energy_saving_active",
     "energy_saved_kwh",
     "firmware_update",
     "flex_zone_mode",

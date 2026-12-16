@@ -223,6 +223,12 @@
       "uv_sterilization": {
         "name": "UV 살균"
       },
+      "fridge_door_alarm": {
+        "name": "냉장실 문 열림 알림"
+      },
+      "freezer_door_alarm": {
+        "name": "냉동실 문 열림 알림"
+      },
       "energy_saving_active": {
         "name": "에너지 절약 작동 중"
       }

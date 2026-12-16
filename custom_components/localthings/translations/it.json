@@ -223,6 +223,12 @@
       "uv_sterilization": {
         "name": "Sterilizzazione UV"
       },
+      "fridge_door_alarm": {
+        "name": "Allarme porta frigorifero"
+      },
+      "freezer_door_alarm": {
+        "name": "Allarme porta congelatore"
+      },
       "energy_saving_active": {
         "name": "Risparmio energetico attivo"
       }

@@ -11,6 +11,7 @@
     "door_cvroom_open",
     "door_freezer_open",
     "energy_kwh",
+    "energy_saving_active",
     "energy_last_month_kwh",
     "energy_saved_kwh",
     "energy_this_month_kwh",
