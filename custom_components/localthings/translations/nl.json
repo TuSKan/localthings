@@ -223,6 +223,12 @@
       "uv_sterilization": {
         "name": "UV-sterilisatie"
       },
+      "fridge_door_alarm": {
+        "name": "Deuralarm koelkast"
+      },
+      "freezer_door_alarm": {
+        "name": "Deuralarm vriezer"
+      },
       "energy_saving_active": {
         "name": "Energiebesparing actief"
       }

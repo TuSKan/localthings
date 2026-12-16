@@ -11,6 +11,7 @@
     "door_alert",
     "door_cooler_open",
     "energy_kwh",
+    "energy_saving_active",
     "energy_saved_kwh",
     "firmware_update",
     "fridge_sound",

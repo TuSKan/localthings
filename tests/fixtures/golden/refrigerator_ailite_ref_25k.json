@@ -16,6 +16,7 @@
     "door_cooler_open",
     "door_freezer_open",
     "energy_kwh",
+    "energy_saving_active",
     "energy_saved_kwh",
     "filter_status",
     "filter_usage",

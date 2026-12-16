@@ -23,6 +23,17 @@
 
 # LocalThings
 
+> **Family Hub 11 development branch** · This fork adds separate refrigerator
+> and freezer door alarm sensors and an energy-saving activity sensor when
+> the appliance reports those fields. A missing door reading now gives an
+> unknown state. The existing aggregate alarm and AI Energy level remain.
+>
+> These changes apply **after authentication**. If a Family Hub rejects the
+> automatic certificate and requires a pre-shared key, setup still needs an
+> authorized credential. See [credential support](docs/credential-acquisition.md).
+> [Offline tests](tests/test_family_hub_11.py) use synthetic resource data.
+> Live pairing, event delivery and writes have not been verified on this board.
+
 **Control your Samsung appliances from Home Assistant over your home network, with no cloud account.**
 
 LocalThings connects Home Assistant to Samsung washers, dryers, refrigerators, air conditioners, ovens and other appliances that work with the SmartThings app. It talks to each appliance on your local network.

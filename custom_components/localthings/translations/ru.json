@@ -223,6 +223,12 @@
       "uv_sterilization": {
         "name": "УФ-стерилизация"
       },
+      "fridge_door_alarm": {
+        "name": "Сигнал открытой двери холодильника"
+      },
+      "freezer_door_alarm": {
+        "name": "Сигнал открытой двери морозильника"
+      },
       "energy_saving_active": {
         "name": "Энергосбережение активно"
       }

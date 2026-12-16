@@ -11,6 +11,7 @@
     "deodor_filter_usage",
     "door_winecellar_open",
     "energy_kwh",
+    "energy_saving_active",
     "energy_saved_kwh",
     "firmware_update",
     "power_energy_kwh",

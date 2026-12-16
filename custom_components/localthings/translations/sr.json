@@ -223,6 +223,12 @@
       "uv_sterilization": {
         "name": "УВ стерилизација"
       },
+      "fridge_door_alarm": {
+        "name": "Аларм врата фрижидера"
+      },
+      "freezer_door_alarm": {
+        "name": "Аларм врата замрзивача"
+      },
       "energy_saving_active": {
         "name": "Уштеда енергије активна"
       }

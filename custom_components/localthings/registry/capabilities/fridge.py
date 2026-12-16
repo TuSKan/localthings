@@ -1198,7 +1198,48 @@ FLEX_ZONE = Capability(
     ),
 )
 
-# Generic door pattern capability (href=None -- use as pattern_cap only)
+
+def _door_alarm(code: str, key: str) -> BinarySensorDesc:
+    """Family Hub advertises inactive alarms too, separately from door contacts."""
+
+    def matching_rows(rep):
+        items = rep.get("x.com.samsung.da.items")
+        if isinstance(items, list):
+            for item in items:
+                if isinstance(item, dict) and item.get("x.com.samsung.da.code") == code:
+                    yield item
+
+    def alarm_state(rep):
+        states = {
+            str(row.get("x.com.samsung.da.state", "")).lower() for row in matching_rows(rep)
+        }
+        if "created" in states:
+            return True
+        if states and states <= {"none", "deleted"}:
+            return False
+        return None
+
+    return BinarySensorDesc(
+        key=key,
+        device_class="problem",
+        exists_fn=lambda rep, _: any(matching_rows(rep)),
+        rep_fn=alarm_state,
+    )
+
+
+DOOR_ALARMS = (
+    _door_alarm("Fridge_Door_Alarm", "fridge_door_alarm"),
+    _door_alarm("Freeze_Door_Alarm", "freezer_door_alarm"),
+)
+
+# The configured AI level persists even when the fridge isn't actively saving energy.
+ENERGY_SAVING_ACTIVE = BinarySensorDesc(
+    key="energy_saving_active",
+    field="x.com.samsung.da.realSaving",
+    icon="mdi:leaf",
+    exists_fn=lambda rep, _: "x.com.samsung.da.realSaving" in rep,
+    value_fn=lambda value: {"on": True, "off": False}.get(str(value).lower()),
+)
 
 
 def _door_open_state(rep):
@@ -1208,7 +1249,13 @@ def _door_open_state(rep):
     v = rep.get("openState")
     if v is None:
         v = rep.get("x.com.samsung.da.openState")
-    return v == "Open"
+    # A missing reading must not clear an open-door alert. FHUB11 uses
+    # "Closed" where other boards report "Close".
+    if v == "Open":
+        return True
+    if v in ("Close", "Closed"):
+        return False
+    return None
 
 
 DOOR_GENERIC = Capability(
